@@ -1,0 +1,5 @@
+{
+  "name": "Civil Engineering Student Database",
+  "description": "A management system for Civil Engineering students (SE, TE, BE) to track personal info and academic qualifications with PDF export.",
+  "requestFramePermissions": []
+}

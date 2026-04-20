@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+        (request.auth.token.email == "satyajit2online@gmail.com" && request.auth.token.email_verified == true);
+    }
+
+    function isValidStudent(data) {
+      return data.firstName is string && data.firstName.size() > 0 && data.firstName.size() < 50 &&
+             data.lastName is string && data.lastName.size() > 0 && data.lastName.size() < 50 &&
+             (!('middleName' in data) || (data.middleName is string && data.middleName.size() < 50)) &&
+             data.rollNumber is string && data.rollNumber.size() > 0 && data.rollNumber.size() < 20 &&
+             data.class in ['SE', 'TE', 'BE'] &&
+             (!('gfmName' in data) || (data.gfmName is string && data.gfmName.size() < 100)) &&
+             data.createdBy == request.auth.uid;
+    }
+
+    match /students/{studentId} {
+      // Any authenticated user can read students (within the department)
+      // For privacy, we could restrict this to only the creator, but the prompt implies a management system.
+      // Let's allow any authenticated user to read, but only the creator or admin to write.
+      allow read: if isAuthenticated();
+      
+      allow create: if isAuthenticated() && isValidStudent(request.resource.data);
+      
+      allow update: if isAuthenticated() && 
+                    (resource.data.createdBy == request.auth.uid || isAdmin()) &&
+                    isValidStudent(request.resource.data);
+                    
+      allow delete: if isAuthenticated() && 
+                    (resource.data.createdBy == request.auth.uid || isAdmin());
+    }
+  }
+}

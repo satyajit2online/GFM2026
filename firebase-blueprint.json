@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "A student in the Civil Engineering department with comprehensive details.",
+      "type": "object",
+      "properties": {
+        "firstName": { "type": "string" },
+        "middleName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "rollNumber": { "type": "string" },
+        "localAddress": { "type": "string" },
+        "localAddressType": { "type": "string", "enum": ["Rural", "Urban"] },
+        "permanentAddress": { "type": "string" },
+        "permanentAddressType": { "type": "string", "enum": ["Rural", "Urban"] },
+        "email": { "type": "string" },
+        "mobileNo": { "type": "string" },
+        "dob": { "type": "string" },
+        "gender": { "type": "string" },
+        "bloodGroup": { "type": "string" },
+        "physicalDisability": { "type": "string" },
+        "hobbies": { "type": "string" },
+        "class": { "type": "string", "enum": ["SE", "TE", "BE"] },
+        "ssc": {
+          "type": "object",
+          "properties": {
+            "schoolName": { "type": "string" },
+            "medium": { "type": "string" },
+            "monthYear": { "type": "string" },
+            "percentage": { "type": "number" }
+          }
+        },
+        "hsc": {
+          "type": "object",
+          "properties": {
+            "schoolName": { "type": "string" },
+            "medium": { "type": "string" },
+            "monthYear": { "type": "string" },
+            "percentage": { "type": "number" }
+          }
+        },
+        "otherCourses": { "type": "string" },
+        "cetDiplomaScore": { "type": "string" },
+        "jeeScore": { "type": "string" },
+        "pcmTotal": { "type": "string" },
+        "parentsInfo": {
+          "type": "object",
+          "properties": {
+            "father": { "type": "object", "properties": { "mobile": { "type": "string" }, "occupation": { "type": "string" }, "designation": { "type": "string" }, "email": { "type": "string" } } },
+            "mother": { "type": "object", "properties": { "mobile": { "type": "string" }, "occupation": { "type": "string" }, "designation": { "type": "string" }, "email": { "type": "string" } } },
+            "brother": { "type": "object", "properties": { "mobile": { "type": "string" }, "occupation": { "type": "string" }, "designation": { "type": "string" }, "email": { "type": "string" } } },
+            "sister": { "type": "object", "properties": { "mobile": { "type": "string" }, "occupation": { "type": "string" }, "designation": { "type": "string" }, "email": { "type": "string" } } }
+          }
+        },
+        "futurePlan": { "type": "string" },
+        "extraCurricular": { "type": "string" },
+        "familyBackground": { "type": "string" },
+        "facultyObservation": { "type": "string" },
+        "busFacility": { "type": "string" },
+        "busDetails": { "type": "string" },
+        "uniform": { "type": "string" },
+        "iCard": { "type": "string" },
+        "libraryCardNo": { "type": "string" },
+        "category": { "type": "string" },
+        "scholarship": { "type": "string" },
+        "gfmName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "academicProgress": { "type": "number" },
+        "backlogs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "subject": { "type": "string" },
+              "year": { "type": "string" },
+              "semester": { "type": "string" },
+              "status": { "type": "string", "enum": ["Pending", "Cleared", "Failed", "Pass"] }
+            }
+          }
+        },
+        "swoc": {
+          "type": "object",
+          "properties": {
+            "strengths": { "type": "object", "properties": { "q1": { "type": "string" }, "q2": { "type": "string" }, "q3": { "type": "string" } } },
+            "weaknesses": { "type": "object", "properties": { "q1": { "type": "string" }, "q2": { "type": "string" }, "q3": { "type": "string" } } },
+            "opportunities": { "type": "object", "properties": { "q1": { "type": "string" }, "q2": { "type": "string" }, "q3": { "type": "string" } } },
+            "threats": { "type": "object", "properties": { "q1": { "type": "string" }, "q2": { "type": "string" }, "q3": { "type": "string" } } }
+          }
+        },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["firstName", "lastName", "rollNumber", "class", "createdBy"]
+    }
+  },
+  "firestore": {
+    "students": {
+      "schema": "Student",
+      "description": "Collection of student records."
+    }
+  }
+}
